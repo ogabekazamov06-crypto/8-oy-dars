@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<form method="post">
+
+  {% csrf_token %}
+  {{form.as_p}}
+
+  <button type="submit" >
+    {% if '/login/' in request.path %}
+    Kirish
+    {% else %}
+    Ro'yxatdan o'tish
+    {% endif %}
+  </button>
+</form>
+{% endblock content %}

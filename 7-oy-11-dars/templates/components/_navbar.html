@@ -1,0 +1,41 @@
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="{% url 'index' %}" class="nav-logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <span>Edu<strong>Hub</strong></span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="{% url 'index' %}"><i class="fa-solid fa-house"></i> Bosh sahifa</a></li>
+            <li><a href="#courses"><i class="fa-solid fa-book-open"></i> Kurslar</a></li>
+            <li><a href="#students"><i class="fa-solid fa-users"></i> Studentlar</a></li>
+        </ul>
+
+        <form action="#" method="GET" class="nav-search">
+            <div class="search-box">
+                <input type="text" name="q" placeholder="Kurslarni qidirish..." required>
+                <button type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+        </form>
+
+        <div class="nav-badge">
+            <i class="fa-solid fa-circle-check"></i>
+            O'quv markazi
+        </div>
+
+        <div class="nav-auth">
+            {% if request.user.is_authenticated %}
+            <span class="username"><i class="fa-solid fa-user"></i> {{request.user.username}}</span>
+            <a href="{% url 'logout' %}" class="btn-logout"> Chiqish</a>
+            {% else %}
+            <a href="{% url 'login' %}" class="btn-login">Kirish</a>
+            <a href="{% url 'register' %}" class="btn-register"> Ro'yxat</a>
+            {% endif %}
+        </div>
+
+    </div>
+</nav>

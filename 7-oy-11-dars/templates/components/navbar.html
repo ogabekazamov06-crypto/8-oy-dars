@@ -1,0 +1,46 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-primary" href="{% url 'index' %}" style="font-size: 22px;">
+            <i class="fa-solid fa-graduation-cap"></i> EduHub
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active fw-semibold" href="{% url 'index' %}">Bosh sahifa</a>
+                </li>
+            </ul>
+
+            <form action="{% url 'index' %}" method="GET" class="d-flex me-3" role="search" style="max-width: 400px; width: 100%;">
+                <div class="input-group">
+                    <input class="form-control"
+                           type="search"
+                           name="q"
+                           value="{{ search_query|default:'' }}"
+                           placeholder="Student ismini qidirish..."
+                           aria-label="Search"
+                           style="border-top-left-radius: 8px; border-bottom-left-radius: 8px;">
+
+                    <button class="btn btn-primary" type="submit" style="border-top-right-radius: 8px; border-bottom-right-radius: 8px; background-color: #3b82f6; border: none;">
+                        <i class="fa-solid fa-magnifying-glass"></i> Qidirish
+                    </button>
+                </div>
+            </form>
+
+            <div class="d-flex align-items-center gap-3">
+                {% if user.is_authenticated %}
+                    <span class="text-secondary small fw-medium">
+                        <i class="fa-solid fa-user-tie text-primary"></i> {{ user.username }}
+                    </span>
+                    <a href="{% url 'index' %}" class="btn btn-sm btn-outline-danger px-3 rounded-pill">Chiqish</a>
+                {% else %}
+                    <a href="{% url 'index' %}" class="btn btn-sm btn-primary px-4 rounded-pill" style="background-color: #3b82f6; border: none;">Kirish</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>

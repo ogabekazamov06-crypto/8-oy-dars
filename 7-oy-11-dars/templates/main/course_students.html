@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block page_header %}
+<section class="inner-hero">
+    <div class="inner-hero-inner">
+        <a href="{% url 'index' %}" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Orqaga
+        </a>
+        <div class="inner-hero-icon">
+            <i class="fa-solid fa-book-open"></i>
+        </div>
+        <h1 class="inner-hero-title">{{ course.name }}</h1>
+        {% if course.description %}
+        <p class="inner-hero-desc">{{ course.description }}</p>
+        {% endif %}
+        <div class="inner-hero-meta">
+            <span><i class="fa-solid fa-users"></i> {{ students.count }} ta student</span>
+            <span>{{ course.created }}</span>
+        </div>
+    </div>
+</section>
+{% endblock page_header %}
+
+{% block content %}
+<section class="section">
+    <div class="section-header">
+        <h2 class="section-title">
+            <i class="fa-solid fa-user-graduate"></i>
+            Kurs Studentlari
+        </h2>
+        <span class="section-count">{{ students.count }} ta</span>
+    </div>
+
+    {% if students %}
+    <div class="students-grid">
+        {% for student in students %}
+        <a href="{% url 'student_detail' student.id %}" class="student-card">
+            <div class="student-avatar">
+                {% if student.photo %}
+                    <img src="{{ student.photo.url }}" alt="{{ student.full_name }}">
+                {% else %}
+                    <div class="avatar-placeholder">
+                        {{ student.full_name }}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="student-info">
+                <h4 class="student-name">{{ student.full_name }}</h4>
+                {% if student.email %}
+                <span class="student-email">
+                    <i class="fa-solid fa-envelope"></i> {{ student.email }}
+                </span>
+                {% endif %}
+                {% if student.age %}
+                <span class="student-age">
+                    <i class="fa-solid fa-cake-candles"></i> {{ student.age }} yosh
+                </span>
+                {% endif %}
+            </div>
+            <div class="student-arrow">
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fa-solid fa-user-slash"></i>
+        <p>Bu kursda hali studentlar yo'q</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock content %}

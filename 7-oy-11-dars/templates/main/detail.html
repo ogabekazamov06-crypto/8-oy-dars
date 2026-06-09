@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block page_header %}
+<section class="inner-hero detail-hero">
+    <div class="inner-hero-inner">
+        <a href="javascript:history.back()" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Orqaga
+        </a>
+        <h1 class="inner-hero-title">Student Ma'lumotlari</h1>
+    </div>
+</section>
+{% endblock page_header %}
+
+{% block content %}
+<section class="section">
+    <div class="detail-card">
+        <div class="detail-avatar-wrap">
+            {% if student.photo %}
+                <img src="{{ student.photo.url }}" alt="{{ student.full_name }}" class="detail-avatar">
+            {% else %}
+                <div class="detail-avatar-placeholder">
+                    {{ student.full_name|first|upper }}
+                </div>
+            {% endif %}
+            <div class="detail-name-block">
+                <h2 class="detail-name">{{ student.full_name }}</h2>
+                <span class="detail-course-badge">
+                    <i class="fa-solid fa-book-open"></i> {{ student.course.name }}
+                </span>
+            </div>
+        </div>
+
+        <div class="detail-info-grid">
+            <div class="detail-info-item">
+                <div class="detail-info-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="detail-info-body">
+                    <span class="detail-info-label">To'liq ism</span>
+                    <span class="detail-info-value">{{ student.full_name }}</span>
+                </div>
+            </div>
+
+            {% if student.age %}
+            <div class="detail-info-item">
+                <div class="detail-info-icon">
+                    <i class="fa-solid fa-cake-candles"></i>
+                </div>
+                <div class="detail-info-body">
+                    <span class="detail-info-label">Yoshi</span>
+                    <span class="detail-info-value">{{ student.age }} yosh</span>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if student.email %}
+            <div class="detail-info-item">
+                <div class="detail-info-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="detail-info-body">
+                    <span class="detail-info-label">Email</span>
+                    <span class="detail-info-value">{{ student.email }}</span>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="detail-info-item">
+                <div class="detail-info-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="detail-info-body">
+                    <span class="detail-info-label">Kursi</span>
+                    <span class="detail-info-value">{{ student.course.name }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-actions" style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px;">
+            <a href="{% url 'course_students' student.course.id %}" class="btn btn-secondary">
+                <i class="fa-solid fa-users"></i> Kurs studentlari
+            </a>
+            <a href="{% url 'index' %}" class="btn btn-primary">
+                <i class="fa-solid fa-house"></i> Bosh sahifa
+            </a>
+
+            {% if perms.main.change_student %}
+                <a href="{% url 'student_update' student.id %}" class="btn btn-warning" style="background-color: #ffc107; color: #000;">
+                    <i class="fa-solid fa-pen-to-square"></i> Tahrirlash
+                </a>
+            {% endif %}
+
+            {% if perms.main.delete_student %}
+                <a href="{% url 'student_delete' student.id %}" class="btn btn-danger" style="background-color: #dc3545; color: #fff;">
+                    <i class="fa-solid fa-trash"></i> O'chirish
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock content %}

@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block page_header %}
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-badge">
+            <i class="fa-solid fa-rocket"></i> O'quv markazi
+        </div>
+        <h1 class="hero-title">Bilimingizni <span class="highlight">kengaytiring</span></h1>
+        <p class="hero-sub">Professional kurslar va tajribali o'qituvchilar bilan muvaffaqiyat sari qadam tashlang.</p>
+    </div>
+</section>
+{% endblock page_header %}
+
+{% block content %}
+
+<section class="section" id="courses">
+    <div class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
+        <h2 class="section-title">
+            <i class="fa-solid fa-book-open-reader"></i>
+            Barcha Kurslar
+        </h2>
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <span class="section-count">{{ courses.count }} ta kurs</span>
+            {% if perms.main.add_course %}
+                <a href="{% url 'course_create' %}" class="btn btn-primary" style="padding: 5px 15px; font-size: 14px;">+ Kurs qo'shish</a>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if courses %}
+    <div class="cards-grid">
+        {% for course in courses %}
+        <div class="card course-card">
+            <div class="card-img-wrap">
+                {% if course.poster %}
+                    <img src="{{ course.poster.url }}" alt="{{ course.name }}" class="card-img">
+                {% else %}
+                    <div class="card-img-placeholder">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                {% endif %}
+                <div class="card-badge">
+                    <i class="fa-solid fa-users"></i> {{ course.students.count }} student
+                </div>
+            </div>
+            <div class="card-body">
+                <h3 class="card-title">{{ course.name }}</h3>
+                {% if course.description %}
+                    <p class="card-desc">{{ course.description|truncatechars:90 }}</p>
+                {% endif %}
+                <div class="card-meta">
+                    <span><i class="fa-regular fa-calendar"></i> {{ course.created|date:"d.m.Y" }}</span>
+                </div>
+
+                <div style="display: flex; gap: 5px; margin-top: 15px;">
+                    <a href="{% url 'course_students' course.id %}" class="btn btn-primary" style="flex-grow: 1;">
+                        <i class="fa-solid fa-eye"></i> Studentlarni ko'rish
+                    </a>
+                    {% if perms.main.change_course %}
+                        <a href="{% url 'course_update' course.id %}" class="btn btn-warning" style="background: #ffc107; color: black; padding: 10px 12px;"><i class="fa-solid fa-pen"></i></a>
+                    {% endif %}
+                    {% if perms.main.delete_course %}
+                        <a href="{% url 'course_delete' course.id %}" class="btn btn-danger" style="background: #dc3545; color: white; padding: 10px 12px;"><i class="fa-solid fa-trash"></i></a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fa-solid fa-book-open"></i>
+        <p>Hali kurslar qo'shilmagan</p>
+    </div>
+    {% endif %}
+</section>
+
+<div class="section-divider"></div>
+
+<section class="section" id="students">
+    <div class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
+        <h2 class="section-title">
+            <i class="fa-solid fa-user-graduate"></i>
+            {% if search_query %}
+                "{{ search_query }}" bo'yicha natijalar
+            {% else %}
+                Barcha Studentlar
+            {% endif %}
+        </h2>
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <span class="section-count">{{ page.paginator.count }} ta student</span>
+            {% if perms.main.add_student %}
+                <a href="{% url 'student_create' %}" class="btn btn-primary" style="padding: 5px 15px; font-size: 14px;">+ Student qo'shish</a>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if page.objects_list %}
+    <div class="students-grid">
+        {% for student in page.objects_list %}
+        <div class="student-card-wrapper" style="position: relative; display: flex; align-items: center; background: #fff; border-radius: 12px; padding: 10px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+
+            <a href="{% url 'student_detail' student.id %}" class="student-card" style="display: flex; align-items: center; flex-grow: 1; text-decoration: none; color: inherit;">
+                <div class="student-avatar">
+                    {% if student.photo %}
+                        <img src="{{ student.photo.url }}" alt="{{ student.full_name }}">
+                    {% else %}
+                        <div class="avatar-placeholder">
+                            {{ student.full_name|first|upper }}
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="student-info">
+                    <h4 class="student-name">{{ student.full_name }}</h4>
+                    <span class="student-course">
+                        <i class="fa-solid fa-bookmark"></i> {{ student.course.name }}
+                    </span>
+                    {% if student.age %}
+                    <span class="student-age">
+                        <i class="fa-solid fa-cake-candles"></i> {{ student.age }} yosh
+                    </span>
+                    {% endif %}
+                </div>
+            </a>
+
+            <div class="student-actions" style="display: flex; gap: 5px; margin-left: 15px; padding-right: 10px;">
+                {% if perms.main.change_student %}
+                    <a href="{% url 'student_update' student.id %}" style="color: #ffc107; font-size: 16px; padding: 5px;"><i class="fa-solid fa-pen-to-square"></i></a>
+                {% endif %}
+                {% if perms.main.delete_student %}
+                    <a href="{% url 'student_delete' student.id %}" style="color: #dc3545; font-size: 16px; padding: 5px;"><i class="fa-solid fa-trash"></i></a>
+                {% endif %}
+            </div>
+
+            <div class="student-arrow">
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if page.has_other_pages %}
+    <nav aria-label="Page navigation example" class="mt-4">
+        <ul class="pagination justify-content-center">
+
+            {% if page.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page.previous_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}" aria-label="Previous">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">&laquo;</span>
+                </li>
+            {% endif %}
+
+            {% for num in page.paginator.page_range %}
+                {% if page.number == num %}
+                    <li class="page-item active">
+                        <span class="page-link">{{ num }}</span>
+                    </li>
+                {% else %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ num }}{% if search_query %}&q={{ search_query }}{% endif %}">{{ num }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+
+            {% if page.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page.next_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}" aria-label="Next">
+                        <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">&raquo;</span>
+                </li>
+            {% endif %}
+
+        </ul>
+    </nav>
+    {% endif %}
+
+    {% else %}
+    <div class="empty-state">
+        <i class="fa-solid fa-user-slash"></i>
+        <p>Hali studentlar qo'shilmagan yoki qidiruv bo'yicha hech kim topilmadi</p>
+    </div>
+    {% endif %}
+</section>
+
+{% endblock content %}
